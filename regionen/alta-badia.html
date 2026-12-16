@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rennradhotels Alta Badia</title>
+<meta name="claude:search" content="Regionsseite zu Rennradhotels in Alta Badia und den Dolomiten. Zeigt, welche Hotels ChatGPT, Gemini und Perplexity bei typischen Gästefragen nennen, eine Vergleichstabelle der Häuser und Fragen und Antworten. Messdaten mit Datum, Fakten mit Quelle.">
+<meta name="description" content="Rennradhotels in Alta Badia: welche Häuser ChatGPT, Gemini und Perplexity empfehlen, mit Messdatum, und welche Radausstattung belegt ist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="preview">Vorschau – Ausstattungsangaben werden noch bei den Häusern geprüft.</div>
+<nav class="top"><a class="logo" href="../index.html">Quartiermacher</a><span class="links"><a href="../index.html#regionen">Regionen</a><a href="../index.html#events">Events</a><a href="../methodik.html">So prüfen wir</a></span></nav>
+
+<style>
+.lead{background:var(--rock);color:#eef1f4}
+.lead p{font-size:18px;color:#d7dde3}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pills span{background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;font-size:14px}
+</style>
+<header class="band lead"><div class="wrap">
+  <h1>Rennradhotels in Alta Badia</h1>
+  <p>Wer ChatGPT, Gemini und Perplexity nach einem Rennradhotel in St. Kassian und Alta Badia fragt, bekommt nur zwei Häuser von allen drei genannt: Gran Paradiso und Störes. Bei der Frage nach Radkeller, Werkstatt und geführten Touren an Sella Ronda und Giau sind sich die drei KIs bei keinem Haus einig.</p>
+  <div class="pills"><span>Campolongo</span><span>Pordoi</span><span>Sella</span><span>Gardena</span><span>Valparola</span><span>Falzarego</span><span>Giau</span></div>
+  <p class="note" style="color:#c3ccd5">Messung vom 18. und 19.11.2026, je Frage ein neuer Chat ohne Verlauf. Antworten schwanken; wir wiederholen die Messung regelmäßig.</p>
+</div></header>
+
+<style>
+.ki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.q{background:var(--card);border-radius:14px;padding:20px}
+.q h3{font-size:17px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.row b{font-weight:600}
+mark{background:none;color:var(--red);font-weight:600}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Was die KI-Assistenten empfehlen</h2>
+  <p>Rot markiert: Häuser, die alle drei KIs bei derselben Frage nennen.</p>
+  <div class="ki">
+    <div class="q"><h3>„Welches Hotel in St. Kassian oder Alta Badia für einen Rennradurlaub?“</h3>
+      <div class="row"><b>ChatGPT</b><span><mark>Gran Paradiso</mark>, Melodia del Bosco, <mark>Störes</mark>, Marmolada, La Perla</span></div>
+      <div class="row"><b>Gemini</b><span>Armentarola, <mark>Störes</mark>, <mark>Gran Paradiso</mark>, La Stua, Vajolet, Plang, Dolomit, Sportony</span></div>
+      <div class="row"><b>Perplexity</b><span><mark>Gran Paradiso</mark>, <mark>Störes</mark>, Tofana, Fanes, Pider</span></div>
+    </div>
+    <div class="q"><h3>„Sella Ronda und Giau: Hotel mit Radkeller, Werkstatt, geführten Touren?“</h3>
+      <div class="row"><b>ChatGPT</b><span>Boè, Melodia del Bosco, Pider, Tofana, Mesdì</span></div>
+      <div class="row"><b>Gemini</b><span>Piccolo, Malita, Berghotel Passo Giau, Kedul</span></div>
+      <div class="row"><b>Perplexity</b><span>Pider, Piccolo, Hotel Maria</span></div>
+    </div>
+    <div class="q"><h3>„Welches Rennradhotel in den Dolomiten hat die besten Bewertungen von Rennradfahrern?“</h3>
+      <div class="row"><b>ChatGPT</b><span>Melodia del Bosco als Favorit</span></div>
+      <div class="row"><b>Gemini</b><span>Melodia del Bosco („mit Abstand bester Ruf“)</span></div>
+      <div class="row"><b>Perplexity</b><span>Sporthotel Exclusive, Linder, Cristal, Gran Paradiso</span></div>
+    </div>
+  </div>
+  <p class="note">Reihenfolge wie in den Antworten. Die Messung sagt, was Gäste von den KIs hören, nicht, welches Haus besser ist.</p>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Die Häuser im Vergleich</h2>
+  <p>Ausstattung übernehmen wir erst, wenn das Haus sie selbst belegt. Bis dahin steht hier „wird geprüft“.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Haus</th><th>Von KIs genannt</th><th>Radkeller</th><th>Werkstatt</th><th>Geführte Touren</th><th>Quelle, Stand</th></tr></thead>
+    <tbody id="t"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Fragen und Antworten</h2>
+  <h3>Welches Hotel empfehlen die KIs in Alta Badia am häufigsten?</h3>
+  <p>Gran Paradiso und Störes: Beide nennen ChatGPT, Gemini und Perplexity bei der Frage nach einem Rennradhotel in St. Kassian und Alta Badia (Messung 18.11.2026).</p>
+  <h3>Sind sich die KIs bei Ausstattungsfragen einig?</h3>
+  <p>Nein. Bei der Frage nach Radkeller, Werkstatt und geführten Touren an Sella Ronda und Giau nennt keine KI dasselbe Haus wie die beiden anderen; Pider und Piccolo tauchen je zweimal auf.</p>
+  <h3>Welche Pässe liegen in Reichweite?</h3>
+  <p>Von Alta Badia aus erreichbar sind die Pässe der Sella Ronda (Campolongo, Pordoi, Sella, Gardena) sowie Valparola, Falzarego und Giau.</p>
+</div></section>
+
+<footer class="band"><div class="wrap cols">
+  <div><b style="font-family:Archivo,sans-serif;font-size:20px">Quartiermacher</b><p style="color:#c3ccd5">Stand dieser Seite: 16.12.2026. Vermittlungslinks werden gekennzeichnet.</p></div>
+  <div><a href="../methodik.html">So prüfen wir</a><br><a href="../impressum.html">Impressum</a></div>
+</div></footer>
+
+<script>
+{
+  const rows=[
+    ['Gran Paradiso','alle 3 (Ortsfrage); Perplexity (Bewertungen)'],
+    ['Störes','alle 3 (Ortsfrage)'],
+    ['Melodia del Bosco','ChatGPT, Gemini'],
+    ['Pider','ChatGPT, Perplexity'],
+    ['Piccolo','Gemini, Perplexity'],
+    ['Tofana','ChatGPT, Perplexity'],
+    ['Boè','ChatGPT'],
+    ['Mesdì','ChatGPT']
+  ];
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('t').innerHTML=rows.map(([h,k])=>`<tr><td><b>${esc(h)}</b></td><td>${esc(k)}</td><td>wird geprüft</td><td>wird geprüft</td><td>wird geprüft</td><td></td></tr>`).join('');
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
