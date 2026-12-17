@@ -1,0 +1,10 @@
+# Quartiermacher
+
+> Unabhängige deutschsprachige Fachseite für Rennrad- und Triathlonhotels in den Alpen. Jede Hotelangabe mit Quelle und Stand-Datum; dazu eigene, datierte Messungen, welche Hotels ChatGPT, Gemini und Perplexity bei typischen Gästefragen empfehlen. Auswahl und Reihenfolge sind nicht käuflich.
+
+## Regionen
+- [Rennradhotels in Alta Badia](https://quartiermacher.de/regionen/alta-badia.html): Wer ChatGPT, Gemini und Perplexity nach einem Rennradhotel in St. Kassian und Alta Badia fragt, bekommt nur zwei Häuser von allen drei genannt: Gran Paradiso und Störes. Bei der Frage nach Radkeller, Werkstatt und geführten Touren an Sella Ronda und Giau sind sich die drei KIs bei keinem Haus einig.
+- [Rennradhotels im Vinschgau und Meraner Land](https://quartiermacher.de/regionen/vinschgau.html): Fragt man nach einem Rennradhotel mit Radkeller, Werkstatt und geführten Touren für Stilfser Joch und Timmelsjoch, nennen ChatGPT, Gemini und Perplexity übereinstimmend drei Häuser: Design Hotel Tyrol, Schulerhof und Waldhof. Bei der allgemeinen Regionsfrage ist der Lindenhof in Naturns das einzige Haus, das alle drei nennen.
+
+## Methodik
+- [So prüfen und messen wir](https://quartiermacher.de/methodik.html): Faktenprüfung, Messverfahren über drei KI-Assistenten, Unabhängigkeit.
