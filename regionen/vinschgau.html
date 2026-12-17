@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rennradhotels Vinschgau</title>
+<meta name="claude:search" content="Regionsseite zu Rennradhotels im Vinschgau und Meraner Land. Zeigt, welche Hotels ChatGPT, Gemini und Perplexity bei typischen Gästefragen nennen, eine Vergleichstabelle der Häuser und Fragen und Antworten. Messdaten mit Datum, Fakten mit Quelle.">
+<meta name="description" content="Rennradhotels im Vinschgau und Meraner Land: welche Häuser ChatGPT, Gemini und Perplexity empfehlen, mit Messdatum, und welche Radausstattung belegt ist.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="preview">Vorschau – Ausstattungsangaben werden noch bei den Häusern geprüft.</div>
+<nav class="top"><a class="logo" href="../index.html">Quartiermacher</a><span class="links"><a href="../index.html#regionen">Regionen</a><a href="../index.html#events">Events</a><a href="../methodik.html">So prüfen wir</a></span></nav>
+
+<style>
+.lead{background:var(--rock);color:#eef1f4}
+.lead p{font-size:18px;color:#d7dde3}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pills span{background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;font-size:14px}
+</style>
+<header class="band lead"><div class="wrap">
+  <h1>Rennradhotels im Vinschgau und Meraner Land</h1>
+  <p>Fragt man nach einem Rennradhotel mit Radkeller, Werkstatt und geführten Touren für Stilfser Joch und Timmelsjoch, nennen ChatGPT, Gemini und Perplexity übereinstimmend drei Häuser: Design Hotel Tyrol, Schulerhof und Waldhof. Bei der allgemeinen Regionsfrage ist der Lindenhof in Naturns das einzige Haus, das alle drei nennen.</p>
+  <div class="pills"><span>Stilfser Joch</span><span>Timmelsjoch</span><span>Reschenpass</span><span>Vinschger Radweg</span></div>
+  <p class="note" style="color:#c3ccd5">Messung vom 18. und 20.11.2026, je Frage ein neuer Chat ohne Verlauf. Antworten schwanken; wir wiederholen die Messung regelmäßig.</p>
+</div></header>
+
+<style>
+.ki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.q{background:var(--card);border-radius:14px;padding:20px}
+.q h3{font-size:17px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.row b{font-weight:600}
+mark{background:none;color:var(--red);font-weight:600}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Was die KI-Assistenten empfehlen</h2>
+  <p>Rot markiert: Häuser, die alle drei KIs bei derselben Frage nennen.</p>
+  <div class="ki">
+    <div class="q"><h3>„Stilfser Joch und Timmelsjoch: Hotel mit Radkeller, Werkstatt, geführten Touren?“</h3>
+      <div class="row"><b>ChatGPT</b><span>Lindenhof Naturns, <mark>Schulerhof</mark>, <mark>Tyrol</mark>, <mark>Waldhof</mark></span></div>
+      <div class="row"><b>Gemini</b><span><mark>Schulerhof</mark>, theiner's garten, <mark>Tyrol</mark> und <mark>Waldhof</mark></span></div>
+      <div class="row"><b>Perplexity</b><span><mark>Tyrol</mark>, Lindenhof Naturns, Jagdhof, <mark>Schulerhof</mark>, Zentral, <mark>Waldhof</mark></span></div>
+    </div>
+    <div class="q"><h3>„Rennradhotel im Meraner Land oder Vinschgau?“</h3>
+      <div class="row"><b>ChatGPT</b><span>Jagdhof (Latsch), <mark>Lindenhof Naturns</mark>, Zentral (Prad), Tyrol, Schulerhof</span></div>
+      <div class="row"><b>Gemini</b><span>Schulerhof, Tyrol, Waldhof, <mark>Lindenhof Naturns</mark></span></div>
+      <div class="row"><b>Perplexity</b><span><mark>Lindenhof Naturns</mark>, Jagdhof, Alpiana</span></div>
+    </div>
+    <div class="q"><h3>„Welches Hotel in Rabland für einen Rennradurlaub?“</h3>
+      <div class="row"><b>ChatGPT</b><span><mark>Tyrol</mark>, Waldhof, Rablanderhof, Weiss</span></div>
+      <div class="row"><b>Gemini</b><span><mark>Tyrol</mark>, Weiss, Garni Leiter, Mondschein</span></div>
+      <div class="row"><b>Perplexity</b><span>Waldhof, <mark>Tyrol</mark>, Hanswirt</span></div>
+    </div>
+  </div>
+  <p class="note">Reihenfolge wie in den Antworten. „Tyrol“ meint das Design Hotel Tyrol in Rabland. Die Messung sagt, was Gäste von den KIs hören, nicht, welches Haus besser ist.</p>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Die Häuser im Vergleich</h2>
+  <p>Ausstattung übernehmen wir erst, wenn das Haus sie selbst belegt. Bis dahin steht hier „wird geprüft“.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Haus</th><th>Von KIs genannt</th><th>Radkeller</th><th>Werkstatt</th><th>Geführte Touren</th><th>Quelle, Stand</th></tr></thead>
+    <tbody id="t"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Fragen und Antworten</h2>
+  <h3>Welche Rennradhotels empfehlen die KIs für Stilfser Joch und Timmelsjoch?</h3>
+  <p>Design Hotel Tyrol, Schulerhof und Waldhof: Alle drei nennen ChatGPT, Gemini und Perplexity, wenn nach Radkeller, Werkstatt und geführten Touren gefragt wird (Messung 18.11.2026).</p>
+  <h3>Welches Haus nennen die KIs bei der allgemeinen Frage nach der Region?</h3>
+  <p>Nur der Lindenhof in Naturns taucht bei allen drei auf (Messung 20.11.2026). Jagdhof (Latsch) nennen ChatGPT und Perplexity.</p>
+  <h3>Welche Pässe liegen in Reichweite?</h3>
+  <p>Vom Vinschgau und Meraner Land aus erreichbar sind unter anderem Stilfser Joch, Timmelsjoch und Reschenpass.</p>
+</div></section>
+
+<footer class="band"><div class="wrap cols">
+  <div><b style="font-family:Archivo,sans-serif;font-size:20px">Quartiermacher</b><p style="color:#c3ccd5">Stand dieser Seite: 16.12.2026. Vermittlungslinks werden gekennzeichnet.</p></div>
+  <div><a href="../methodik.html">So prüfen wir</a><br><a href="../impressum.html">Impressum</a></div>
+</div></footer>
+
+<script>
+{
+  const rows=[
+    ['Design Hotel Tyrol','alle 3 (Ausstattung, Rabland)'],
+    ['Schulerhof','alle 3 (Ausstattung)'],
+    ['Waldhof','alle 3 (Ausstattung)'],
+    ['Lindenhof Naturns','alle 3 (Region); ChatGPT, Perplexity (Ausstattung)'],
+    ['Jagdhof','ChatGPT, Perplexity'],
+    ['Zentral','ChatGPT, Perplexity'],
+    ['Weiss','ChatGPT, Gemini (Rabland)']
+  ];
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('t').innerHTML=rows.map(([h,k])=>`<tr><td><b>${esc(h)}</b></td><td>${esc(k)}</td><td>wird geprüft</td><td>wird geprüft</td><td>wird geprüft</td><td></td></tr>`).join('');
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
