@@ -173,7 +173,7 @@ PAGES = {
 <li><b>Mit Datum, regelmäßig wiederholt.</b> Antworten schwanken. Wir zeigen das Messdatum und wiederholen die Messung.</li>
 </ol>
 <h2>Unabhängigkeit</h2>
-<p>Auswahl und Reihenfolge der Häuser sind nicht käuflich. Links zu Buchungsportalen, über die wir eine Provision erhalten, und spätere erweiterte Hotelprofile kennzeichnen wir als solche.</p>
+<p>Warum es Quartiermacher gibt, steht unter <a href="ueber-uns.html">Über uns</a>. Auswahl und Reihenfolge der Häuser sind nicht käuflich. Links zu Buchungsportalen, über die wir eine Provision erhalten, und spätere erweiterte Hotelprofile kennzeichnen wir als solche.</p>
 """,
         "stand": "17.12.2026",
         "modified": "2026-12-17",
@@ -330,3 +330,18 @@ EVENT_PAGES = [
         ],
     },
 ]
+
+PAGES["ueber-uns"] = {
+    "title": "Warum es Quartiermacher gibt | Quartiermacher",
+    "desc": "Wer hinter Quartiermacher steht und warum: ein unabhängiger Vergleich von Sporthotels in den Alpen, mit Quelle und Datum zu jeder Angabe und eigener Messung der KI-Empfehlungen.",
+    "h1": "Warum es Quartiermacher gibt",
+    "body": """
+<p>Ich bin Simon. Marathon, Triathlon, HYROX, Wassersport, Wintersport: Ich bringe viel Sport unter einen Hut, und beruflich arbeite ich an Kundenerlebnis und KI. Vor Rennen und Trainingslagern stand ich immer vor derselben Frage: Welches Hotel taugt wirklich für Sportler? Die Antworten von ChatGPT, Gemini und Perplexity beruhen fast nur auf Werbung der Hotels. Einen unabhängigen Vergleich kennt keiner der drei.</p>
+<h2>Was du davon hast</h2>
+<p>Jede Angabe hat eine Quelle und ein Datum, die Reihenfolge ist nicht käuflich, und du siehst, was die KIs empfehlen und ob das stimmt.</p>
+<p class="more"><a href="methodik.html">So prüfen und messen wir →</a></p>
+""",
+    "stand": "17.12.2026",
+    "modified": "2026-12-17",
+}
+

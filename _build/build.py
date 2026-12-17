@@ -56,7 +56,7 @@ def head(depth, title, desc, path, ld, noindex=False, og_type="website"):
 def foot(depth, stand):
     return f"""<footer class="band"><div class="wrap cols">
   <div><span class="flogo">{LOGO}<b>Quartiermacher</b></span><p class="fsoft">Unabhängiger Vergleich von Sporthotels in den Alpen. Stand dieser Seite: {stand}. Vermittlungslinks werden gekennzeichnet.</p></div>
-  <div class="flinks"><a href="{rel(depth, 'index.html#regionen')}">Regionen</a><a href="{rel(depth, 'methodik.html')}">So prüfen wir</a><a href="{rel(depth, 'impressum.html')}">Impressum</a><a href="{rel(depth, 'impressum.html#datenschutz')}">Datenschutz</a></div>
+  <div class="flinks"><a href="{rel(depth, 'index.html#regionen')}">Regionen</a><a href="{rel(depth, 'methodik.html')}">So prüfen wir</a><a href="{rel(depth, 'ueber-uns.html')}">Über uns</a><a href="{rel(depth, 'impressum.html')}">Impressum</a><a href="{rel(depth, 'impressum.html#datenschutz')}">Datenschutz</a></div>
 </div></footer>
 </body>
 </html>
@@ -293,6 +293,20 @@ def methodik_page():
     return "".join(o)
 
 
+def about_page():
+    p = PAGES["ueber-uns"]
+    items = [("Startseite", "index.html"), ("Über uns", None)]
+    ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": p["h1"], "description": p["desc"],
+          "url": SITE["url"] + "/ueber-uns.html", "dateModified": p["modified"],
+          "mainEntity": {"@type": "Organization", "name": "Quartiermacher", "url": SITE["url"] + "/",
+                         "founder": {"@type": "Person", "name": "Simon"}}}
+    o = [head(0, p["title"], p["desc"], "/ueber-uns.html", [ld, crumbs_ld(items)])]
+    o.append(f'<main id="main"><header class="band lead"><div class="wrap">{crumbs(0, items)}<h1>{E(p["h1"])}</h1></div></header>')
+    o.append('<section class="band"><div class="wrap prose">' + p["body"] + '</div></section></main>')
+    o.append(foot(0, p["stand"]))
+    return "".join(o)
+
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -303,7 +317,7 @@ def write(path, content):
 
 
 def sitemap():
-    urls = [("/", PAGES["index"]["modified"]), ("/methodik.html", PAGES["methodik"]["modified"])]
+    urls = [("/", PAGES["index"]["modified"]), ("/methodik.html", PAGES["methodik"]["modified"]), ("/ueber-uns.html", PAGES["ueber-uns"]["modified"])]
     urls += [(f"/regionen/{r['slug']}.html", r["modified"]) for r in REGIONS]
     urls += [(f"/events/{e['slug']}.html", e["modified"]) for e in EVENT_PAGES]
     body = "".join(f"  <url><loc>{SITE['url']}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
@@ -319,13 +333,15 @@ def llms():
     lines += [f"- [{r['h1']}]({SITE['url']}/regionen/{r['slug']}.html): {re.sub('<[^>]+>', '', r['answer'])}" for r in REGIONS]
     lines += ["", "## Events"]
     lines += [f"- [{e['h1']}]({SITE['url']}/events/{e['slug']}.html): {re.sub('<[^>]+>', '', e['answer'])}" for e in EVENT_PAGES]
-    lines += ["", "## Methodik", f"- [So prüfen und messen wir]({SITE['url']}/methodik.html): Faktenprüfung, Messverfahren über drei KI-Assistenten, Unabhängigkeit.", ""]
+    lines += ["", "## Methodik", f"- [So prüfen und messen wir]({SITE['url']}/methodik.html): Faktenprüfung, Messverfahren über drei KI-Assistenten, Unabhängigkeit.",
+             f"- [Warum es Quartiermacher gibt]({SITE['url']}/ueber-uns.html): Wer dahinter steht und warum es einen unabhängigen Vergleich von Sporthotels braucht.", ""]
     write("llms.txt", "\n".join(lines))
 
 
 if __name__ == "__main__":
     write("index.html", index_page())
     write("methodik.html", methodik_page())
+    write("ueber-uns.html", about_page())
     for r in REGIONS:
         write(f"regionen/{r['slug']}.html", region_page(r))
     for ev in EVENT_PAGES:
