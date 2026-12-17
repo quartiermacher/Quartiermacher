@@ -8,7 +8,7 @@ daher wird dieser Ordner nicht ausgeliefert.
 import html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from data import SITE, REGIONS, EVENTS, PAGES  # noqa: E402
+from data import SITE, REGIONS, EVENTS, EVENT_PAGES, PAGES  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
@@ -165,6 +165,88 @@ def region_page(r):
     return "".join(o)
 
 
+def event_page(ev):
+    depth = 1
+    path = f"/events/{ev['slug']}.html"
+    items = [("Startseite", "index.html"), ("Events", "index.html#events"), (ev["name"], None)]
+    x = ev["event_ld"]
+    event_ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{ev['name']} 2027", "sport": "Radsport",
+                "startDate": x["startDate"], "eventStatus": "https://schema.org/EventScheduled",
+                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                "location": {"@type": "Place", "name": x["location"],
+                             "address": {"@type": "PostalAddress", "addressLocality": x["location"], "addressRegion": x["region"], "addressCountry": x["country"]}},
+                "organizer": {"@type": "Organization", "name": x["organizer"], "url": x["organizer_url"]}}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in ev["faq"]]}
+    art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": ev["h1"], "description": ev["desc"],
+              "inLanguage": "de", "datePublished": ev["published"], "dateModified": ev["modified"],
+              "author": {"@type": "Organization", "name": "Quartiermacher", "url": SITE["url"]},
+              "publisher": {"@type": "Organization", "name": "Quartiermacher", "url": SITE["url"]},
+              "mainEntityOfPage": SITE["url"] + path, "about": {"@type": "SportsEvent", "name": f"{ev['name']} 2027"}}
+    o = [head(depth, ev["title"], ev["desc"], path, [art_ld, event_ld, crumbs_ld(items), faq_ld], og_type="article")]
+    o.append(f'<main id="main">\n<header class="band lead"><div class="wrap">{crumbs(depth, items)}')
+    o.append(f'<h1>{E(ev["h1"])}</h1><p class="answer">{ev["answer"]}</p>')
+    o.append('<dl class="glance">' + "".join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in ev["glance"]) + '</dl>')
+    o.append(f'<p class="stamp">Termine beim Veranstalter geprüft am {E(ev["stand"])} · KI-Messung 17.12.2026 · <a href="../methodik.html">So prüfen wir</a></p></div></header>')
+
+    # Termine und Fristen
+    o.append('<section class="band"><div class="wrap"><h2>Termine und Fristen</h2>'
+             '<p>Aus den offiziellen Seiten des Veranstalters. Was für 2027 noch nicht veröffentlicht ist, kennzeichnen wir mit dem Vorjahr.</p>'
+             '<div class="scroll"><table class="stack"><thead><tr><th>Wann</th><th>Was</th><th>Quelle</th></tr></thead><tbody>')
+    for d, what, src in ev["dates"]:
+        o.append(f'<tr><td data-l="Wann"><b>{E(d)}</b></td><td data-l="Was">{E(what)}</td><td data-l="Quelle">{E(src)}</td></tr>')
+    o.append('</tbody></table></div></div></section>')
+
+    # Wo übernachten
+    o.append('<section class="band alt"><div class="wrap"><h2>Wo übernachten: die Orte nach Lage</h2><div class="steps">')
+    for place, txt in ev["stay"]:
+        o.append(f'<div><h3>{E(place)}</h3><p>{E(txt)}</p></div>')
+    o.append(f'</div><p class="note">{E(ev["stay_note"])}</p></div></section>')
+
+    # KI
+    k = ev["ki"]
+    o.append('<section class="band"><div class="wrap"><h2>Was ChatGPT, Gemini und Perplexity empfehlen</h2><div class="ki">'
+             f'<article class="q"><h3>„{E(k["q"])}“</h3><p class="qd">{E(k["date"])}</p>')
+    for ai in ("ChatGPT", "Gemini", "Perplexity"):
+        o.append(f'<div class="row"><b>{ai}</b><span>{E(k[ai])}</span></div>')
+    o.append(f'</article></div><p class="note">{E(ev["ki_note"])} Je Frage ein neuer Chat ohne Verlauf.</p></div></section>')
+
+    # Häuser
+    o.append('<section class="band alt"><div class="wrap"><h2>Die genannten Häuser im Vergleich</h2>'
+             '<p>Startplatz-Angebote und Lage übernehmen wir erst, wenn das Haus sie selbst belegt. Bis dahin steht hier „wird geprüft“.</p>'
+             '<div class="scroll"><table class="stack"><thead><tr><th>Haus</th><th>Ort</th><th>Von KIs genannt</th><th>Startplatz-Angebot</th><th>Lage zum Start</th><th>Quelle, Stand</th></tr></thead><tbody>')
+    labels = ["Haus", "Ort", "Von KIs genannt", "Startplatz-Angebot", "Lage zum Start", "Quelle, Stand"]
+    for h in ev["hotels"]:
+        cells = [f'<b>{E(h["name"])}</b>', E(h.get("ort", "")), E(h["ki"]), E(h.get("start", "wird geprüft")),
+                 E(h.get("lage", "wird geprüft")), E(h.get("quelle", ""))]
+        o.append("<tr>" + "".join(f'<td data-l="{l}">{c}</td>' for l, c in zip(labels, cells)) + "</tr>")
+    o.append('</tbody></table></div></div></section>')
+
+    # Strecke
+    o.append('<section class="band"><div class="wrap"><h2>Die Strecke</h2>'
+             f'<p>{E(ev["route_intro"])}</p>{pass_chart(ev["passes"])}<p class="note">{E(ev["pass_src"])}</p></div></section>')
+
+    # FAQ
+    o.append('<section class="band alt"><div class="wrap"><h2>Fragen und Antworten</h2><div class="faq">')
+    for q, a in ev["faq"]:
+        o.append(f'<details open><summary>{E(q)}</summary><p>{a}</p></details>')
+    o.append('</div></div></section>')
+
+    # Quellen
+    o.append('<section class="band"><div class="wrap prose"><h2>Quellen</h2><ul>')
+    for t, u in ev["sources"]:
+        o.append(f'<li><a href="{E(u)}" rel="nofollow noopener">{E(t)}</a>, abgerufen am 17.12.2026</li>')
+    o.append('</ul></div></section>')
+
+    o.append('<section class="band alt"><div class="wrap"><h2>Weitere Events</h2><div class="grid">')
+    for other in EVENT_PAGES:
+        if other["slug"] != ev["slug"]:
+            o.append(f'<a class="card live" href="{other["slug"]}.html"><h3>{E(other["name"])}</h3><span>{E(other["teaser"])}</span><span class="st">Ansehen →</span></a>')
+    o.append('</div></div></section></main>')
+    o.append(foot(depth, ev["stand"]))
+    return "".join(o)
+
+
 def index_page():
     p = PAGES["index"]
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Quartiermacher", "url": SITE["url"] + "/",
@@ -186,7 +268,10 @@ def index_page():
     o.append('<section class="band alt" id="events"><div class="wrap"><h2>Quartiere für Sportevents</h2>'
              '<p>Für Teilnehmer: Unterkünfte nach Abstand zum Start, Anreise am Vortag und Pakete mit Startplatz, wo es sie gibt.</p><div class="grid">')
     for ev in EVENTS:
-        o.append(f'<div class="card plain"><h3>{E(ev["name"])}</h3><span>{E(ev["ort"])}</span><span class="st">In Arbeit</span></div>')
+        if ev.get("slug"):
+            o.append(f'<a class="card live" href="events/{ev["slug"]}.html"><h3>{E(ev["name"])}</h3><span>{E(ev["ort"])}</span><span class="st">Ansehen →</span></a>')
+        else:
+            o.append(f'<div class="card plain"><h3>{E(ev["name"])}</h3><span>{E(ev["ort"])}</span><span class="st">In Arbeit</span></div>')
     o.append('</div></div></section>')
     o.append('<section class="band"><div class="wrap"><h2>Unabhängig, belegt, regelmäßig gemessen</h2><div class="steps">')
     for a, b in p["principles"]:
@@ -220,6 +305,7 @@ def write(path, content):
 def sitemap():
     urls = [("/", PAGES["index"]["modified"]), ("/methodik.html", PAGES["methodik"]["modified"])]
     urls += [(f"/regionen/{r['slug']}.html", r["modified"]) for r in REGIONS]
+    urls += [(f"/events/{e['slug']}.html", e["modified"]) for e in EVENT_PAGES]
     body = "".join(f"  <url><loc>{SITE['url']}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 
@@ -231,6 +317,8 @@ def llms():
              "bei typischen Gästefragen empfehlen. Auswahl und Reihenfolge sind nicht käuflich.", "",
              "## Regionen"]
     lines += [f"- [{r['h1']}]({SITE['url']}/regionen/{r['slug']}.html): {re.sub('<[^>]+>', '', r['answer'])}" for r in REGIONS]
+    lines += ["", "## Events"]
+    lines += [f"- [{e['h1']}]({SITE['url']}/events/{e['slug']}.html): {re.sub('<[^>]+>', '', e['answer'])}" for e in EVENT_PAGES]
     lines += ["", "## Methodik", f"- [So prüfen und messen wir]({SITE['url']}/methodik.html): Faktenprüfung, Messverfahren über drei KI-Assistenten, Unabhängigkeit.", ""]
     write("llms.txt", "\n".join(lines))
 
@@ -240,5 +328,7 @@ if __name__ == "__main__":
     write("methodik.html", methodik_page())
     for r in REGIONS:
         write(f"regionen/{r['slug']}.html", region_page(r))
+    for ev in EVENT_PAGES:
+        write(f"events/{ev['slug']}.html", event_page(ev))
     sitemap()
     llms()
