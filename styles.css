@@ -96,3 +96,35 @@ footer .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
 .fsoft{color:#c3ccd5;font-size:16px}
 .flinks{display:flex;flex-direction:column;gap:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Design-Feinschliff 18.12.2026: Lesbarkeit und mehr Tiefe */
+nav.top{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.lead,.hero{background:radial-gradient(900px 420px at 88% -12%,rgba(255,106,87,.26),transparent 62%),radial-gradient(700px 380px at -10% 110%,rgba(127,154,184,.22),transparent 60%),linear-gradient(160deg,#2c4058 0%,#1a2737 100%);color:#eef1f4}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,106,87,.16);color:#ffc9bf;border:1px solid rgba(255,150,130,.38);padding:6px 14px;border-radius:999px;letter-spacing:.09em;font-size:13px;margin-bottom:18px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff6a57;box-shadow:0 0 0 4px rgba(255,106,87,.22)}
+.glance dt{color:#ffc9bf}
+.glance{background:rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.glance div{background:rgba(16,24,34,.55)}
+.accent{background:linear-gradient(92deg,#ff8b75 0%,#ffc9bf 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;padding:12px 20px;border-radius:999px;background:#ff6a57;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(255,106,87,.32);transition:transform .15s,box-shadow .15s}
+.btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,106,87,.42)}
+.btn.ghost{background:transparent;color:#eef1f4;border:1px solid rgba(255,255,255,.35);box-shadow:none}.btn.ghost:hover{border-color:#fff}
+.hero svg{border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08)}
+.facts{gap:0;margin-top:30px}
+.facts div{padding:4px 24px 4px 0;margin-right:24px;border-right:1px solid rgba(255,255,255,.16)}.facts div:last-child{border-right:0}
+.facts b{font-size:36px;background:linear-gradient(92deg,#fff,#ffc9bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{transition:transform .18s,box-shadow .18s,border-color .18s}
+.card.live{background:radial-gradient(420px 200px at 100% 0,rgba(255,106,87,.22),transparent 65%),linear-gradient(160deg,#2c4058,#1d2b3c);box-shadow:0 10px 28px rgba(20,30,45,.18)}
+.card.live:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,30,45,.28)}
+.card.live .st{color:#ffc9bf}
+.q{transition:box-shadow .18s,transform .18s}.q:hover{box-shadow:0 12px 30px rgba(20,30,45,.10);transform:translateY(-2px)}
+.steps{counter-reset:st}.steps div{counter-increment:st;position:relative}
+.steps div h3::before{content:counter(st,decimal-leading-zero);display:block;font-size:14px;color:var(--red);letter-spacing:.08em;margin-bottom:6px}
+.faq details[open]{border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
+table{box-shadow:0 1px 0 var(--line),0 10px 30px rgba(20,30,45,.06)}
+tbody tr:hover td{background:color-mix(in srgb,var(--card) 60%,transparent)}
+@media(max-width:600px){.facts div{border-right:0;margin-right:0;padding-right:18px}}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+.facts span{display:block;max-width:15em}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,auto);row-gap:14px}}

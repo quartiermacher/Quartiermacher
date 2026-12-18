@@ -258,7 +258,9 @@ def index_page():
               "logo": SITE["url"] + "/favicon.svg", "description": "Unabhängige Fachseite für Rennrad- und Triathlonhotels in den Alpen."}
     o = [head(0, p["title"], p["desc"], "/", [site_ld, org_ld])]
     o.append('<main id="main"><header class="band hero"><div>')
-    o.append(f'<p class="kicker">Rennrad und Triathlon · Alpen</p><h1>{E(p["h1"])}</h1><p class="answer">{p["lead"]}</p>')
+    h1 = E(p["h1"]).replace("Rennrad und Triathlon", '<span class="accent">Rennrad und Triathlon</span>')
+    o.append(f'<p class="kicker">Rennrad und Triathlon · Alpen</p><h1>{h1}</h1><p class="answer">{p["lead"]}</p>')
+    o.append('<div class="cta"><a class="btn" href="#regionen">Regionen ansehen</a><a class="btn ghost" href="#events">Quartiere für Events</a></div>')
     o.append('<div class="facts">' + "".join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in p["facts"]) + '</div></div>')
     o.append(p["hero_svg"] + '</header>')
     o.append('<section class="band" id="regionen"><div class="wrap"><h2>Regionen für Rennrad und Triathlon</h2>'
