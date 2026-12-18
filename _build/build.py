@@ -187,7 +187,7 @@ def event_page(ev):
     o.append(f'<main id="main">\n<header class="band lead"><div class="wrap">{crumbs(depth, items)}')
     o.append(f'<h1>{E(ev["h1"])}</h1><p class="answer">{ev["answer"]}</p>')
     o.append('<dl class="glance">' + "".join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in ev["glance"]) + '</dl>')
-    o.append(f'<p class="stamp">Termine beim Veranstalter geprüft am {E(ev["stand"])} · KI-Messung 17.12.2026 · <a href="../methodik.html">So prüfen wir</a></p></div></header>')
+    o.append(f'<p class="stamp">Stand {E(ev["stand"])} · KI-Messung 17.12.2026 · <a href="../methodik.html">So prüfen wir</a></p></div></header>')
 
     # Termine und Fristen
     o.append('<section class="band"><div class="wrap"><h2>Termine und Fristen</h2>'
@@ -213,14 +213,14 @@ def event_page(ev):
 
     # Häuser
     o.append('<section class="band alt"><div class="wrap"><h2>Die genannten Häuser im Vergleich</h2>'
-             '<p>Startplatz-Angebote und Lage übernehmen wir erst, wenn das Haus sie selbst belegt. Bis dahin steht hier „wird geprüft“.</p>'
-             '<div class="scroll"><table class="stack"><thead><tr><th>Haus</th><th>Ort</th><th>Von KIs genannt</th><th>Startplatz-Angebot</th><th>Lage zum Start</th><th>Quelle, Stand</th></tr></thead><tbody>')
-    labels = ["Haus", "Ort", "Von KIs genannt", "Startplatz-Angebot", "Lage zum Start", "Quelle, Stand"]
+             '<p>Nur Belegtes: Lage, Radangebot und Startplatz-Angebote mit Quelle. Was noch fehlt, steht als „wird geprüft“.</p>'
+             '<div class="scroll"><table class="stack"><thead><tr><th>Haus</th><th>Ort</th><th>Von KIs genannt</th><th>Lage</th><th>Fürs Rad</th><th>Startplatz-Angebot</th><th>Quelle, Stand</th></tr></thead><tbody>')
+    labels = ["Haus", "Ort", "Von KIs genannt", "Lage", "Fürs Rad", "Startplatz-Angebot", "Quelle, Stand"]
     for h in ev["hotels"]:
-        cells = [f'<b>{E(h["name"])}</b>', E(h.get("ort", "")), E(h["ki"]), E(h.get("start", "wird geprüft")),
-                 E(h.get("lage", "wird geprüft")), E(h.get("quelle", ""))]
+        cells = [f'<b>{E(h["name"])}</b>', E(h.get("ort", "")), E(h["ki"]), E(h.get("lage", "wird geprüft")),
+                 E(h.get("rad", "wird geprüft")), E(h.get("start", "wird geprüft")), E(h.get("quelle", ""))]
         o.append("<tr>" + "".join(f'<td data-l="{l}">{c}</td>' for l, c in zip(labels, cells)) + "</tr>")
-    o.append('</tbody></table></div></div></section>')
+    o.append(f'</tbody></table></div><p class="note">{E(ev["hotel_note"])}</p></div></section>')
 
     # Strecke
     o.append('<section class="band"><div class="wrap"><h2>Die Strecke</h2>'
@@ -235,7 +235,7 @@ def event_page(ev):
     # Quellen
     o.append('<section class="band"><div class="wrap prose"><h2>Quellen</h2><ul>')
     for t, u in ev["sources"]:
-        o.append(f'<li><a href="{E(u)}" rel="nofollow noopener">{E(t)}</a>, abgerufen am 17.12.2026</li>')
+        o.append(f'<li><a href="{E(u)}" rel="nofollow noopener">{E(t)}</a></li>')
     o.append('</ul></div></section>')
 
     o.append('<section class="band alt"><div class="wrap"><h2>Weitere Events</h2><div class="grid">')
