@@ -79,11 +79,14 @@ def crumbs_ld(items):
 def pass_chart(passes):
     """Horizontale Höhenleiste der Pässe als SVG (Höhe in m)."""
     passes = sorted(passes, key=lambda p: -p["m"])
-    lo, hi = 1000, max(p["m"] for p in passes) + 150
+    mn = min(p["m"] for p in passes)
+    lo = min(1000, (mn // 100) * 100 - 100)
+    hi = max(p["m"] for p in passes) + 150
+    step = 500 if hi - lo > 1200 else 200
     row, w0, w = 34, 150, 560
     h = row * len(passes) + 30
     out = [f'<svg class="chart" viewBox="0 0 {w0 + w + 70} {h}" role="img" aria-label="Passhöhen in Metern">']
-    for t in range(1000, hi, 500):
+    for t in range(((lo + step - 1) // step) * step, hi, step):
         x = w0 + (t - lo) / (hi - lo) * w
         out.append(f'<line x1="{x:.0f}" y1="0" x2="{x:.0f}" y2="{h - 22}" class="grid"/><text x="{x:.0f}" y="{h - 6}" class="tick" text-anchor="middle">{t:,} m</text>'.replace(",", "."))
     for i, p in enumerate(passes):
@@ -114,7 +117,7 @@ def region_page(r):
               "about": {"@type": "Place", "name": r["short"]}}
     list_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Von KI-Assistenten genannte Rennradhotels: {r['short']}",
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Hotel", "name": h["name"],
-                                    **({"address": {"@type": "PostalAddress", "addressLocality": h["ort"], "addressCountry": "IT"}} if h.get("ort") else {})}}
+                                    **({"address": {"@type": "PostalAddress", "addressLocality": h["ort"], "addressCountry": r.get("land", "IT")}} if h.get("ort") else {})}}
                                    for i, h in enumerate(r["hotels"])]}
     o = [head(depth, r["title"], r["desc"], path, [art_ld, crumbs_ld(items), faq_ld, list_ld], og_type="article")]
     o.append(f'<main id="main">\n<header class="band lead"><div class="wrap">{crumbs(depth, items)}')
@@ -136,7 +139,7 @@ def region_page(r):
     # Pässe
     o.append('<section class="band alt"><div class="wrap"><h2>Pässe in Reichweite</h2>'
              f'<p>{r["pass_intro"]}</p>{pass_chart(r["passes"])}'
-             '<p class="note">Passhöhen: Wikipedia, Liste der Alpenpässe, abgerufen am 17.12.2026.</p></div></section>')
+             f'<p class="note">{E(r.get("pass_src", "Passhöhen: Wikipedia, Liste der Alpenpässe, abgerufen am 17.12.2026."))}</p></div></section>')
 
     # Vergleich
     o.append('<section class="band"><div class="wrap"><h2>Die Häuser im Vergleich</h2>'
