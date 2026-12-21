@@ -15,6 +15,10 @@ E = html.escape
 
 
 def rel(depth, path):
+    # Startseite immer als Verzeichnis verlinken (nicht /index.html), sonst meldet GSC ein Duplikat
+    if path.startswith("index.html"):
+        path = path[len("index.html"):]
+        return ("../" * depth or "./") + path
     return ("../" * depth) + path
 
 
@@ -72,7 +76,7 @@ def crumbs(depth, items):
 
 def crumbs_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": SITE["url"] + "/" + h} if h else {})}
+        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": SITE["url"] + "/" + h.replace("index.html", "")} if h else {})}
         for i, (n, h) in enumerate(items)]}
 
 
