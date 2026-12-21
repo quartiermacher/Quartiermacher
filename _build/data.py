@@ -26,7 +26,7 @@ REGIONS = [
         "measured": "18. und 19.11.2026",
         "stand": "18.12.2026",
         "published": "2026-12-16",
-        "modified": "2026-12-18",
+        "modified": "2026-12-21",
         "questions": [
             {"q": "Welches Hotel in St. Kassian oder Alta Badia für einen Rennradurlaub?", "date": "Messung 18.11.2026",
              "ChatGPT": ["Gran Paradiso", "Melodia del Bosco", "Störes", "Marmolada", "La Perla"],
@@ -50,7 +50,7 @@ REGIONS = [
         ],
         "hotels": [
             {"name": "Gran Paradiso", "ort": "San Cassiano", "ki": "alle 3 (Ortsfrage); Perplexity (Bewertungen)", "keller": "Radaufbewahrung (Bike-Friendly-Betrieb)", "werkstatt": "Werkzeug (Bike-Friendly-Kriterium)", "touren": "Gastgeber Roland Ploner ist ausgebildeter Bike-Guide (laut Hotelprofil)", "quelle": "altabadia.org; bike-holidays.com, geprüft 18.12.2026"},
-            {"name": "Störes", "ort": "San Cassiano", "ki": "alle 3 (Ortsfrage)", "touren": "Mitglied BikeHotels Südtirol; eigener Bike-Manager (Gastgeber Gustav Rudiferia)", "quelle": "bikehotels.it; italybikehotels.com, geprüft 18.12.2026"},
+            {"name": "Störes", "ort": "San Cassiano", "ki": "alle 3 (Ortsfrage)", "keller": "abschließbare Bike-Garage mit Lademöglichkeit für E-Bikes (Mindeststandard BikeHotels Südtirol)", "werkstatt": "Reparaturecke in der Bike-Garage, Bike-Waschplatz (Mindeststandard BikeHotels Südtirol)", "touren": "Mitglied BikeHotels Südtirol; eigener Bike-Manager (Gastgeber Gustav Rudiferia)", "quelle": "bikehotels.it; italybikehotels.com, geprüft 18.12.2026; Kriterien bikehotels.it (Qualitätsgarantie), geprüft 21.12.2026"},
             {"name": "Melodia del Bosco", "ort": "Badia", "ki": "ChatGPT, Gemini", "keller": "Radaufbewahrung (Bike-Friendly-Betrieb)", "werkstatt": "Werkzeug (Bike-Friendly-Kriterium)", "quelle": "altabadia.org, geprüft 18.12.2026"},
             {"name": "Pider", "ort": "La Val", "ki": "ChatGPT, Perplexity", "keller": "Radaufbewahrung (Bike-Friendly-Betrieb)", "werkstatt": "Werkzeug (Bike-Friendly-Kriterium)", "quelle": "altabadia.org, geprüft 18.12.2026"},
             {"name": "Piccolo", "ki": "Gemini, Perplexity"},
@@ -108,10 +108,10 @@ REGIONS = [
             {"name": "Timmelsjoch", "m": 2474}, {"name": "Jaufenpass", "m": 2094}, {"name": "Reschenpass", "m": 1504},
         ],
         "hotels": [
-            {"name": "Design Hotel Tyrol", "ort": "Rabland", "ki": "alle 3 (Ausstattung, Rabland)", "keller": "Bike-Depot mit über 50 Stellplätzen, alarmgesichert und videoüberwacht, mit Ladestationen", "werkstatt": "Waschplatz; Werkstatt wird geprüft", "touren": "geführte Touren und Techniktraining mit der Ötzi Bike Academy an 6 Tagen pro Woche (gegen Gebühr)", "quelle": "bikehotels.it (Hotelprofil und Angebote), geprüft 18.12.2026"},
-            {"name": "Schulerhof", "ort": "Naturns", "ki": "alle 3 (Ausstattung)", "touren": "Mitglied BikeHotels Südtirol mit Schwerpunkt Rennrad; Koch Markus ist Bike-Guide", "quelle": "bikehotels.it, geprüft 18.12.2026"},
-            {"name": "Waldhof", "ort": "Rabland", "ki": "alle 3 (Ausstattung)", "keller": "Radabstellraum", "touren": "Mitglied BikeHotels Südtirol; eigene Bike-Guides, Partner der Ötzi Bike Academy (Schwerpunkt Mountainbike)", "quelle": "bikehotels.it; south-tirol.com, geprüft 18.12.2026"},
-            {"name": "Lindenhof", "ort": "Naturns", "ki": "alle 3 (Region); ChatGPT, Perplexity (Ausstattung)", "keller": "abschließbarer Fahrradraum mit Waschplatz", "werkstatt": "wird geprüft (Storck-Testcenter, Radverleih)", "touren": "Mitglied Roadbike Holidays; Gastgeber Joachim Nischler ist Rennrad-Guide; geführte Radtouren", "quelle": "lindenhof.it; suedtirolerland.it, geprüft 21.12.2026"},
+            {"name": "Design Hotel Tyrol", "ort": "Rabland", "ki": "alle 3 (Ausstattung, Rabland)", "keller": "Bike-Depot mit über 50 Stellplätzen, alarmgesichert und videoüberwacht, mit Ladestationen", "werkstatt": "Waschplatz; Reparaturecke (Mindeststandard BikeHotels Südtirol)", "touren": "geführte Touren und Techniktraining mit der Ötzi Bike Academy an 6 Tagen pro Woche (gegen Gebühr)", "quelle": "bikehotels.it (Hotelprofil und Angebote), geprüft 18.12.2026; Kriterien bikehotels.it (Qualitätsgarantie), geprüft 21.12.2026"},
+            {"name": "Schulerhof", "ort": "Naturns", "ki": "alle 3 (Ausstattung)", "keller": "abschließbare Bike-Garage mit Lademöglichkeit für E-Bikes (Mindeststandard BikeHotels Südtirol)", "werkstatt": "Reparaturecke in der Bike-Garage, Bike-Waschplatz (Mindeststandard BikeHotels Südtirol)", "touren": "Mitglied BikeHotels Südtirol mit Schwerpunkt Rennrad; Koch Markus ist Bike-Guide", "quelle": "bikehotels.it, geprüft 18.12.2026; Kriterien bikehotels.it (Qualitätsgarantie), geprüft 21.12.2026"},
+            {"name": "Waldhof", "ort": "Rabland", "ki": "alle 3 (Ausstattung)", "keller": "Radabstellraum", "werkstatt": "Reparaturecke in der Bike-Garage, Bike-Waschplatz (Mindeststandard BikeHotels Südtirol)", "touren": "Mitglied BikeHotels Südtirol; eigene Bike-Guides, Partner der Ötzi Bike Academy (Schwerpunkt Mountainbike)", "quelle": "bikehotels.it; south-tirol.com, geprüft 18.12.2026; Kriterien bikehotels.it (Qualitätsgarantie), geprüft 21.12.2026"},
+            {"name": "Lindenhof", "ort": "Naturns", "ki": "alle 3 (Region); ChatGPT, Perplexity (Ausstattung)", "keller": "abschließbarer Fahrradraum mit Waschplatz", "werkstatt": "Werkstatt-Ecke (Mindeststandard Roadbike Holidays); Storck-Testcenter, Radverleih", "touren": "Mitglied Roadbike Holidays; Gastgeber Joachim Nischler ist Rennrad-Guide; geführte Radtouren", "quelle": "lindenhof.it; suedtirolerland.it, geprüft 21.12.2026; Kriterien roadbike-holidays.com (Hotelausstattung), geprüft 21.12.2026"},
             {"name": "Jagdhof", "ort": "Latsch", "ki": "ChatGPT, Perplexity"},
             {"name": "Zentral", "ort": "Prad", "ki": "ChatGPT, Perplexity"},
             {"name": "Weiss", "ki": "ChatGPT, Gemini (Rabland)"},
@@ -235,7 +235,7 @@ REGIONS = [
         "pass_src": "Höhen: quäldich.de (Passseiten Gaichtpass, Oberjochpass, Hahntennjoch), abgerufen am 18.12.2026.",
         "hotels": [
             {"name": "Bogner Hof", "ort": "Tannheim", "ki": "alle 3 (Rennradfrage); ChatGPT, Gemini (Rennradwochen); Gemini (Ausstattung); Gemini (Allgäu)",
-             "touren": "Seniorchef Hans ist Rennrad-Guide; Mitglied Roadbike Holidays (laut Hotel)", "quelle": "bognerhof.at, geprüft 18.12.2026"},
+             "keller": "verschließbarer, videoüberwachter Fahrradraum (Mindeststandard Roadbike Holidays)", "werkstatt": "Werkstatt-Ecke, Fahrrad-Waschplatz (Mindeststandard Roadbike Holidays)", "touren": "Seniorchef Hans Haider ist geprüfter Rennrad-Guide und begleitet Ausfahrten; Mitglied Roadbike Holidays", "quelle": "bognerhof.at; roadbike-holidays.com (Hotelprofil), geprüft 21.12.2026"},
             {"name": "haldensee", "ort": "Nesselwängle", "ki": "ChatGPT (alle drei Fragen); Gemini (Ausstattung, Rennradwochen, Allgäu)"},
             {"name": "Hotel Tyrol am Haldensee", "ort": "Grän-Haldensee", "ki": "ChatGPT (Rennrad, Ausstattung); Perplexity (Ausstattung)"},
             {"name": "Der Engel", "ort": "Grän", "ki": "Gemini (Rennrad, Ausstattung, Rennradwochen)", "keller": "wird geprüft (E-Bike-Verleih im Haus)", "touren": "geführte Mountainbike-Touren einmal pro Woche mit dem hauseigenen Trainer; Rennrad-Touren nicht erwähnt", "quelle": "wellnesshotel.com (Hotelprofil), geprüft 21.12.2026"},
@@ -298,11 +298,11 @@ REGIONS = [
         "pass_src": "Höhen: quäldich.de, Regionsseite Pinzgau (Pässe), abgerufen am 18.12.2026.",
         "hotels": [
             {"name": "Sportcamp Woferlgut", "ort": "Bruck an der Großglocknerstraße", "ki": "alle 3 (beide Großglockner-Fragen); ChatGPT, Perplexity (Ausstattung)",
-             "touren": "Mitglied Roadbike Holidays (laut Hotel); geführte Touren wird geprüft", "quelle": "sportcamp.at, geprüft 18.12.2026"},
+             "keller": "abgeschlossenes Bike-Depot", "werkstatt": "Waschplatz; Werkstatt-Ecke (Mindeststandard Roadbike Holidays)", "touren": "mindestens eine Tour pro Woche mit dem Rennrad-Experten des Hauses, geführte Touren mit Sport- und Bike-Guides (Roadbike Holidays, Kategorie Classic)", "quelle": "sportcamp.at (Roadbike Holidays); roadbike-holidays.com, geprüft 21.12.2026"},
             {"name": "Sporthotel Kitz", "ort": "Bruck an der Großglocknerstraße", "ki": "alle 3 (Großglockner-Frage 18.12.); Gemini, Perplexity (17.12.)",
              "keller": "wird geprüft (als Bike-Hotel gelistet beim Tourismusverband)", "touren": "wöchentliche Biketouren mit dem Gastgeber; Leihräder im Haus", "quelle": "salzburgerland.com (Bike-Hotels, Magazin), geprüft 21.12.2026"},
-            {"name": "glockna", "ort": "Fusch an der Großglocknerstraße", "ki": "ChatGPT (Platz 1, 18.12.), Perplexity (18.12.); ChatGPT, Gemini (17.12.)"},
-            {"name": "Kaprunerhof", "ort": "Kaprun", "ki": "Perplexity (Großglockner); ChatGPT, Perplexity (Ausstattung); ChatGPT (17.12.)"},
+            {"name": "glockna", "ort": "Fusch an der Großglocknerstraße", "ki": "ChatGPT (Platz 1, 18.12.), Perplexity (18.12.); ChatGPT, Gemini (17.12.)", "keller": "abgeschlossener, videoüberwachter Bike-Raum", "werkstatt": "Bike-Waschplatz mit Werkstatt am Gelände", "touren": "auf der Website nicht genannt; Routentipps vom Team, E-Bikes kostenlos, Radverleih bei Partnern mit Rabatt", "quelle": "glockna.com (Bike-Hotel), geprüft 21.12.2026"},
+            {"name": "Kaprunerhof", "ort": "Kaprun", "ki": "Perplexity (Großglockner); ChatGPT, Perplexity (Ausstattung); ChatGPT (17.12.)", "keller": "sicherer Abstellraum für Fahrräder", "werkstatt": "auf der Website nicht genannt", "touren": "Tourenguide an der Rezeption buchbar (gegen Aufpreis); Bike- und Rennradtipps der Gastgeber; Bikewochen-Pauschale", "quelle": "kaprunerhof.at (Bikewochen), geprüft 21.12.2026"},
             {"name": "Tauern Spa", "ort": "Kaprun", "ki": "Gemini, Perplexity (Großglockner)", "touren": "Bike-Wochen mit geführten Rennrad-, MTB- und E-Bike-Touren (Tour de Tauern Spa)", "quelle": "radfahren.de (Interview), geprüft 21.12.2026"},
             {"name": "Alpenblick", "ort": "Zell am See", "ki": "Gemini (Großglockner, Ausstattung, 17.12.)"},
             {"name": "Saliter Hof", "ort": "Saalfelden", "ki": "ChatGPT, Perplexity (Ausstattung)"},
@@ -423,11 +423,11 @@ REGIONS = [
         "pass_src": "Höhen: quäldich.de (Passseiten Penser Joch, Würzjoch; Passlisten Südtirol), abgerufen am 21.12.2026.",
         "hotels": [
             {"name": "Hotel Jonathan", "ort": "Natz-Schabs", "ki": "alle 3 (Regionsfrage, ChatGPT und Perplexity Platz 1); ChatGPT (Ausstattung, Platz 1)",
-             "keller": "Bett+Bike Sport (laut Südtirol-Tourismusportal)", "touren": "Mitglied BikeHotels Südtirol (Mountainbike und Rennrad); Gastgeber Toni und Tobias sind zertifizierte Bike-Guides; Rennrad-Wochenpaket", "quelle": "bikehotels.it; bike-holidays.com; suedtirol.info, geprüft 21.12.2026"},
+             "keller": "Bett+Bike Sport (laut Südtirol-Tourismusportal)", "werkstatt": "Reparaturecke in der Bike-Garage, Bike-Waschplatz (Mindeststandard BikeHotels Südtirol)", "touren": "Mitglied BikeHotels Südtirol (Mountainbike und Rennrad); Gastgeber Toni und Tobias sind zertifizierte Bike-Guides; Rennrad-Wochenpaket", "quelle": "bikehotels.it; bike-holidays.com; suedtirol.info, geprüft 21.12.2026; Kriterien bikehotels.it (Qualitätsgarantie), geprüft 21.12.2026"},
             {"name": "KRONE eat drink stay", "ort": "Brixen", "ki": "alle 3 (Regionsfrage, Gemini Platz 1); Perplexity (Ausstattung, Platz 1)",
              "keller": "abschließbares Bike-Depot", "werkstatt": "Werkstatt im Bike-Depot, Bike-Wash", "touren": "geführte Touren mit hauseigenen Bike-Guides; Mitglied BikeHotels Südtirol", "quelle": "bike-holidays.com (Hotelprofil); bikehotels.it, geprüft 21.12.2026"},
             {"name": "Taubers Unterwirt", "ort": "Feldthurns", "ki": "alle 3 (Regionsfrage); ChatGPT, Perplexity (Ausstattung)",
-             "keller": "Bike-Depot", "touren": "geführte Biketouren mit hauseigenen Guides, Schwerpunkt Mountainbike und E-MTB; Mitglied BikeHotels Südtirol", "quelle": "bikehotels.it; south-tirol.com, geprüft 21.12.2026"},
+             "keller": "Bike-Depot", "werkstatt": "Reparaturecke in der Bike-Garage, Bike-Waschplatz (Mindeststandard BikeHotels Südtirol)", "touren": "geführte Biketouren mit hauseigenen Guides, Schwerpunkt Mountainbike und E-MTB; Mitglied BikeHotels Südtirol", "quelle": "bikehotels.it; south-tirol.com, geprüft 21.12.2026; Kriterien bikehotels.it (Qualitätsgarantie), geprüft 21.12.2026"},
             {"name": "Sporthotel Zoll", "ort": "Sterzing", "ki": "Gemini (Ausstattung)"},
             {"name": "Clara", "ort": "Vahrn", "ki": "Gemini (Regionsfrage)"},
             {"name": "Kranebitt", "ort": "Brixen", "ki": "Perplexity (Ausstattung)"},
@@ -476,7 +476,7 @@ PAGES = {
         "body": """
 <h2>Fakten zu den Häusern</h2>
 <ol class="m">
-<li><b>Nur Belegtes.</b> Radkeller, Werkstatt, geführte Touren, Guides und Halbpension übernehmen wir, wenn das Haus sie auf seiner Website nennt oder eine geprüfte Quelle sie belegt. Sonst steht „wird geprüft“.</li>
+<li><b>Nur Belegtes.</b> Radkeller, Werkstatt, geführte Touren, Guides und Halbpension übernehmen wir, wenn das Haus sie auf seiner Website nennt oder eine geprüfte Quelle sie belegt. Ist ein Haus Mitglied eines Verbunds mit verbindlichen Mindeststandards (BikeHotels Südtirol, Roadbike Holidays), übernehmen wir diese Standards und kennzeichnen sie als solche. Sonst steht „wird geprüft“.</li>
 <li><b>Quelle und Stand.</b> Jede Zeile nennt, woher die Angabe stammt und wann wir sie geprüft haben. Geografische Daten wie Passhöhen nennen wir mit Quelle und Abrufdatum.</li>
 <li><b>Korrekturen.</b> Häuser können uns Änderungen mit Beleg schicken (Kontakt im Impressum); wir prüfen und übernehmen sie.</li>
 </ol>
@@ -491,8 +491,8 @@ PAGES = {
 <h2>Unabhängigkeit</h2>
 <p>Warum es Quartiermacher gibt, steht unter <a href="ueber-uns.html">Über uns</a>. Auswahl und Reihenfolge der Häuser sind nicht käuflich. Links zu Buchungsportalen, über die wir eine Provision erhalten, und spätere erweiterte Hotelprofile kennzeichnen wir als solche.</p>
 """,
-        "stand": "17.12.2026",
-        "modified": "2026-12-17",
+        "stand": "21.12.2026",
+        "modified": "2026-12-21",
     },
 }
 
