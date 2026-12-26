@@ -378,7 +378,7 @@ REGIONS = [
             ("Welches Rennradhotel im Allgäu empfehlen KI-Assistenten für Riedbergpass und Oberjoch?",
              "Das Explorer Hotel Oberstdorf in Fischen. ChatGPT, Gemini und Perplexity nennen es bei der Frage nach Oberjoch, Riedbergpass und Gaichtpass, ChatGPT an erster Stelle (Messung 18.12.2026)."),
             ("Welches Allgäuer Hotel hat Radwerkstatt und geführte Rennradtouren?",
-             "ChatGPT und Perplexity nennen zuerst das Hotel Sommer in Füssen, Gemini nennt es nicht (Messung 18.12.2026). Eine Werkbank mit Werkzeug und einen abschließbaren Fahrradkeller belegt bisher das Explorer Hotel Oberstdorf; geführte Touren nennt es nicht (Stand 18.12.2026)."),
+             "ChatGPT und Perplexity nennen zuerst das Hotel Sommer in Füssen, Gemini nennt es nicht (Messung 18.12.2026). Eine Werkbank mit Werkzeug und einen abschließbaren Fahrradkeller belegt bisher das Explorer Hotel Oberstdorf; geführte Touren nennt es nicht (Stand 18.12.2026). Werkbank, Werkzeug und Waschplatz gibt es auch im Explorer Hotel Neuschwanstein in Nesselwang (Stand 26.12.2026)."),
             ("Wie hoch ist der Riedbergpass?",
              "1.409 Meter. Er ist die höchste Passstraße Deutschlands (quäldich.de)."),
             ("Liegt der Gaichtpass im Allgäu?",
