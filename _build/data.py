@@ -490,9 +490,10 @@ PAGES = {
 </ol>
 <h2>Unabhängigkeit</h2>
 <p>Warum es Quartiermacher gibt, steht unter <a href="ueber-uns.html">Über uns</a>. Auswahl und Reihenfolge der Häuser sind nicht käuflich. Links zu Buchungsportalen, über die wir eine Provision erhalten, und spätere erweiterte Hotelprofile kennzeichnen wir als solche.</p>
+<p>Simon, der Quartiermacher betreibt, berät auch Hotels und Regionen zu ihrer Sichtbarkeit in KI-Assistenten. Wer dort Kunde ist, bekommt auf Quartiermacher weder eine bessere Platzierung noch zusätzliche Einträge.</p>
 """,
-        "stand": "21.12.2026",
-        "modified": "2026-12-21",
+        "stand": "26.12.2026",
+        "modified": "2026-12-26",
     },
 }
 
