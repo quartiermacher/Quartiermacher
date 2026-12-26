@@ -202,7 +202,12 @@ def event_page(ev):
              '<div class="scroll"><table class="stack"><thead><tr><th>Wann</th><th>Was</th><th>Quelle</th></tr></thead><tbody>')
     for d, what, src in ev["dates"]:
         o.append(f'<tr><td data-l="Wann"><b>{E(d)}</b></td><td data-l="Was">{E(what)}</td><td data-l="Quelle">{E(src)}</td></tr>')
-    o.append('</tbody></table></div></div></section>')
+    o.append('</tbody></table></div>')
+    if ev.get("steps"):
+        o.append(f'<h3 id="anmeldung">{E(ev["steps_h"])}</h3><ol class="howto">' + "".join(f'<li><b>{E(t)}</b> {E(x)}</li>' for t, x in ev["steps"]) + '</ol>')
+        if ev.get("steps_note"):
+            o.append(f'<p class="note">{E(ev["steps_note"])}</p>')
+    o.append('</div></section>')
 
     # Wo übernachten
     o.append('<section class="band alt"><div class="wrap"><h2>Wo übernachten: die Orte nach Lage</h2><div class="steps">')

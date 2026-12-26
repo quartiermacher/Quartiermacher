@@ -128,3 +128,4 @@ tbody tr:hover td{background:color-mix(in srgb,var(--card) 60%,transparent)}
 .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
 .facts span{display:block;max-width:15em}
 @media(max-width:600px){.facts{grid-template-columns:repeat(2,auto);row-gap:14px}}
+.howto{margin:14px 0 0;padding-left:1.3em;max-width:72ch}.howto li{margin:0 0 10px;line-height:1.55}.howto li::marker{color:var(--red);font-weight:700}h3#anmeldung{margin-top:34px}
